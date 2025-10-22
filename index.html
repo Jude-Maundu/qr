@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+    input { padding: 10px; width: 80%; max-width: 400px; font-size: 16px; }
+    button { padding: 10px 20px; margin-top: 10px; font-size: 16px; cursor: pointer; }
+    #qrcode { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>QR Code Generator</h1>
+  <p>Enter text or URL to generate QR:</p>
+  <input type="text" id="text" placeholder="https://example.com">
+  <button onclick="generateQRCode()">Generate QR</button>
+  <div id="qrcode"></div>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+  <script>
+    function generateQRCode() {
+      var text = document.getElementById("text").value;
+      if (!text) return alert("Please enter text or URL first!");
+      document.getElementById("qrcode").innerHTML = "";
+      new QRCode(document.getElementById("qrcode"), { text: text, width: 200, height: 200 });
+    }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+      .then(() => console.log("Service Worker Registered"));
+    }
+  </script>
+</body>
+</html>
